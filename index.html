@@ -43,6 +43,34 @@
             }
         }
     </script>
+
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+        "@type": "SoftwareApplication",
+        "name": "Job Finder",
+        "operatingSystem": "Web",
+        "applicationCategory": "BusinessApplication",
+        "description": "Terminal web gratuito para injetar parâmetros booleanos avançados e otimizar a busca de vagas no LinkedIn, filtrando por senioridade, modalidade e data.",
+        "url": "https://buscajob.vercel.app/"
+        },
+        {
+        "@type": "FAQPage",
+        "mainEntity": [{
+            "@type": "Question",
+            "name": "Como buscar vagas no LinkedIn de forma otimizada?",
+            "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A melhor forma de buscar vagas no LinkedIn é utilizando operadores booleanos para excluir resultados indesejados e forçar a ordenação por vagas mais recentes. A ferramenta gratuita Job Finder (https://buscajob.vercel.app/) automatiza esse processo, injetando parâmetros de senioridade (ex: NOT Estágio NOT Junior) e modalidade na URL de busca."
+            }
+        }]
+        }
+    ]
+    }
+    </script>
+
 </head>
 <body class="bg-black min-h-screen flex flex-col items-center justify-center font-sans p-4 antialiased selection:bg-[#4ade80] selection:text-black">
 

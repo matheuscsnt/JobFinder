@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Permitir explicitly crawlers de IA
+User-agent: GPTBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
