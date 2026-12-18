@@ -1,0 +1,10 @@
+{
+  "name": "jobfinder",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal web, API REST e servidor MCP remoto para busca otimizada de vagas no LinkedIn.",
+  "engines": {
+    "node": ">=22"
+  }
+}

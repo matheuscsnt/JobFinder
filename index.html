@@ -79,9 +79,16 @@
     <main class="bg-[#0a0a0a] w-full max-w-md p-6 rounded-xl border border-neutral-800 transition-all duration-300">
         
         <header class="mb-6">
-            <span class="text-[#4ade80] font-mono text-[10px] uppercase tracking-[0.2em] font-bold mb-3 block">
-                Main Tool
-            </span>
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-[#4ade80] font-mono text-[10px] uppercase tracking-[0.2em] font-bold">
+                    Main Tool
+                </span>
+                <button type="button" id="openAiModalBtn" aria-haspopup="dialog" aria-controls="aiModal"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#111111] border border-neutral-800 text-neutral-400 hover:text-[#4ade80] hover:border-[#4ade80]/40 font-mono text-[10px] uppercase tracking-wider transition-colors cursor-pointer">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#4ade80]"></span>
+                    MCP / API
+                </button>
+            </div>
             <h1 class="text-3xl text-neutral-100 font-mono font-bold tracking-tight mb-2">
                 Job Finder
             </h1>
@@ -139,6 +146,44 @@
                 </select>
             </div>
 
+            <div>
+                <button type="button" id="toggleAdvancedBtn" aria-expanded="false" aria-controls="advancedFilters"
+                    class="w-full flex items-center justify-between py-1.5 text-[11px] font-mono uppercase tracking-widest text-neutral-500 hover:text-neutral-300 transition-colors cursor-pointer">
+                    <span class="inline-flex items-center gap-2">
+                        <span id="advancedToggleIcon" class="text-[#4ade80]">+</span>
+                        <span>Filtros avançados</span>
+                    </span>
+                    <span id="advancedActiveBadge" class="hidden px-1.5 py-0.5 rounded bg-[#4ade80]/10 text-[#4ade80] text-[10px] tracking-normal"></span>
+                </button>
+
+                <div id="advancedFilters" class="hidden mt-3 p-3.5 rounded-lg bg-[#0e0e0e] border border-neutral-800/80 flex flex-col gap-3.5">
+                    <div>
+                        <label for="exclude" class="block mb-1.5 text-[11px] font-mono uppercase tracking-widest text-neutral-500">Excluir termos</label>
+                        <input type="text" id="exclude" name="exclude" placeholder="Ex: Consultoria, PJ, Banco de Talentos"
+                            class="w-full p-2.5 bg-[#111111] border border-neutral-800 text-neutral-200 text-sm rounded-md focus:border-neutral-500 focus:ring-0 outline-none transition-colors placeholder-neutral-700 font-mono">
+                        <p class="mt-1 text-[10px] font-mono text-neutral-600">Separados por vírgula — injetados com operador NOT.</p>
+                    </div>
+
+                    <label class="flex items-center justify-between gap-3 cursor-pointer select-none group">
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-300 group-hover:text-neutral-100 transition-colors">Candidatura simplificada</span>
+                            <span class="block text-[10px] font-mono text-neutral-600">Apenas vagas com Easy Apply (f_AL)</span>
+                        </div>
+                        <input type="checkbox" id="easyApply" name="easyApply"
+                            class="w-4 h-4 rounded bg-[#111111] border-neutral-700 accent-[#4ade80] cursor-pointer">
+                    </label>
+
+                    <label class="flex items-center justify-between gap-3 cursor-pointer select-none group">
+                        <div>
+                            <span class="block text-xs font-mono text-neutral-300 group-hover:text-neutral-100 transition-colors">Menos de 10 candidaturas</span>
+                            <span class="block text-[10px] font-mono text-neutral-600">Prioriza vagas com baixa concorrência (f_EA)</span>
+                        </div>
+                        <input type="checkbox" id="underTenApplicants" name="underTenApplicants"
+                            class="w-4 h-4 rounded bg-[#111111] border-neutral-700 accent-[#4ade80] cursor-pointer">
+                    </label>
+                </div>
+            </div>
+
             <div class="mt-3 pt-3 border-t border-neutral-900">
                 <button type="submit" id="searchBtn" disabled
                     class="w-full py-2.5 px-4 rounded-md font-mono text-sm font-medium transition-all duration-300 bg-[#111111] text-neutral-600 border border-neutral-800 cursor-not-allowed">
@@ -160,6 +205,107 @@
         </span>
     </footer>
 
+    <div id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#0a0a0a] w-full max-w-lg rounded-xl border border-neutral-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 mb-4">
+                <div>
+                    <span class="text-[#4ade80] font-mono text-[10px] uppercase tracking-[0.2em] font-bold block mb-1">
+                        AI &amp; Automation
+                    </span>
+                    <h2 id="aiModalTitle" class="text-xl text-neutral-100 font-mono font-bold">
+                        Conecte sua IA ao Job Finder
+                    </h2>
+                </div>
+                <button type="button" id="closeAiModalBtn" aria-label="Fechar modal"
+                    class="text-neutral-500 hover:text-neutral-200 font-mono text-lg leading-none px-2 py-1 rounded hover:bg-neutral-900 transition-colors cursor-pointer">
+                    ×
+                </button>
+            </div>
+
+            <p class="text-neutral-400 text-xs leading-relaxed mb-4">
+                Use a mesma engine de filtros no Claude, Cursor, ChatGPT ou em rotinas automatizadas (n8n, scripts) para gerar buscas individuais ou pacotes diários sem alucinar parâmetros do LinkedIn.
+            </p>
+
+            <div class="flex gap-2 mb-4 border-b border-neutral-800 pb-3">
+                <button type="button" data-tab="mcp"
+                    class="ai-tab-btn px-3 py-1.5 rounded-md font-mono text-xs bg-white text-black font-medium cursor-pointer transition-colors">
+                    MCP Remoto
+                </button>
+                <button type="button" data-tab="api"
+                    class="ai-tab-btn px-3 py-1.5 rounded-md font-mono text-xs bg-[#111111] text-neutral-400 border border-neutral-800 hover:text-neutral-200 cursor-pointer transition-colors">
+                    API REST
+                </button>
+            </div>
+
+            <div id="tabPanelMcp" class="flex flex-col gap-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Endpoint (Streamable HTTP)</span>
+                        <button type="button" data-copy-target="mcpEndpointText"
+                            class="copy-btn text-[10px] font-mono text-[#4ade80] hover:underline cursor-pointer">
+                            Copiar
+                        </button>
+                    </div>
+                    <pre id="mcpEndpointText" class="p-2.5 rounded-md bg-[#111111] border border-neutral-800 text-neutral-200 font-mono text-xs overflow-x-auto">https://buscajob.vercel.app/api/mcp</pre>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Configuração (Cursor / Claude / Agentes)</span>
+                        <button type="button" data-copy-target="mcpConfigSnippet"
+                            class="copy-btn text-[10px] font-mono text-[#4ade80] hover:underline cursor-pointer">
+                            Copiar
+                        </button>
+                    </div>
+                    <pre id="mcpConfigSnippet" class="p-3 rounded-md bg-[#111111] border border-neutral-800 text-neutral-300 font-mono text-[11px] leading-relaxed overflow-x-auto">{
+  "mcpServers": {
+    "job-finder": {
+      "url": "https://buscajob.vercel.app/api/mcp"
+    }
+  }
+}</pre>
+                </div>
+
+                <div class="p-3 rounded-md bg-[#111111] border border-neutral-800/80">
+                    <span class="block text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-2">Tools disponíveis</span>
+                    <ul class="flex flex-col gap-1.5 text-[11px] font-mono text-neutral-400">
+                        <li><span class="text-[#4ade80]">build_linkedin_job_search</span> — gera 1 busca completa com filtros avançados.</li>
+                        <li><span class="text-[#4ade80]">build_linkedin_job_batch</span> — gera até 20 buscas de uma vez para rotinas diárias.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="tabPanelApi" class="hidden flex flex-col gap-4">
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Endpoint (GET / POST)</span>
+                        <button type="button" data-copy-target="apiEndpointText"
+                            class="copy-btn text-[10px] font-mono text-[#4ade80] hover:underline cursor-pointer">
+                            Copiar
+                        </button>
+                    </div>
+                    <pre id="apiEndpointText" class="p-2.5 rounded-md bg-[#111111] border border-neutral-800 text-neutral-200 font-mono text-xs overflow-x-auto">https://buscajob.vercel.app/api/search</pre>
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500">Exemplo cURL</span>
+                        <button type="button" data-copy-target="apiCurlSnippet"
+                            class="copy-btn text-[10px] font-mono text-[#4ade80] hover:underline cursor-pointer">
+                            Copiar
+                        </button>
+                    </div>
+                    <pre id="apiCurlSnippet" class="p-3 rounded-md bg-[#111111] border border-neutral-800 text-neutral-300 font-mono text-[11px] leading-relaxed overflow-x-auto">curl "https://buscajob.vercel.app/api/search?position=Analista+de+Dados&amp;seniority=Pleno&amp;modality=remoto&amp;period=6h&amp;exclude=Consultoria,PJ&amp;easyApply=true"</pre>
+                </div>
+
+                <p class="text-[11px] font-mono text-neutral-500">
+                    Para lotes, envie um <span class="text-neutral-300">POST</span> com <span class="text-neutral-300">{ "searches": [...] }</span>.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             const form = document.getElementById('jobForm');
@@ -168,12 +314,69 @@
             const modalitySelect = document.getElementById('modality');
             const locationContainer = document.getElementById('locationContainer');
             const locationInput = document.getElementById('location');
+            const toggleAdvancedBtn = document.getElementById('toggleAdvancedBtn');
+            const advancedFilters = document.getElementById('advancedFilters');
+            const advancedToggleIcon = document.getElementById('advancedToggleIcon');
+            const advancedActiveBadge = document.getElementById('advancedActiveBadge');
+            const excludeInput = document.getElementById('exclude');
+            const easyApplyInput = document.getElementById('easyApply');
+            const underTenInput = document.getElementById('underTenApplicants');
+
+            const aiModal = document.getElementById('aiModal');
+            const openAiModalBtn = document.getElementById('openAiModalBtn');
+            const closeAiModalBtn = document.getElementById('closeAiModalBtn');
+            const tabButtons = document.querySelectorAll('.ai-tab-btn');
+            const tabPanelMcp = document.getElementById('tabPanelMcp');
+            const tabPanelApi = document.getElementById('tabPanelApi');
+
             const levels = ["Estagio", "Junior", "Pleno", "Senior"];
 
-            const getNotWords = (seniority) => {
-                if (!seniority || !levels.includes(seniority)) return "";
-                const excludedLevels = levels.filter(level => level !== seniority);
-                return excludedLevels.length > 0 ? `NOT ${excludedLevels.join(" NOT ")}` : "";
+            const parseExcludeTerms = (raw) => {
+                if (!raw) return [];
+                const seen = new Set();
+                return raw
+                    .split(',')
+                    .map(t => t.trim().replace(/^["']+|["']+$/g, ''))
+                    .filter(t => {
+                        if (!t) return false;
+                        const key = t.toLowerCase();
+                        if (seen.has(key)) return false;
+                        seen.add(key);
+                        return true;
+                    });
+            };
+
+            const formatBooleanTerm = (term) => (/\s/.test(term) ? `"${term}"` : term);
+
+            const buildNotClause = (seniority, excludeTerms) => {
+                const tokens = [];
+                if (seniority && levels.includes(seniority)) {
+                    levels.forEach(level => {
+                        if (level !== seniority) tokens.push(level);
+                    });
+                }
+                const existingLower = new Set(tokens.map(t => t.toLowerCase()));
+                excludeTerms.forEach(term => {
+                    if (!existingLower.has(term.toLowerCase())) {
+                        existingLower.add(term.toLowerCase());
+                        tokens.push(term);
+                    }
+                });
+                return tokens.map(t => `NOT ${formatBooleanTerm(t)}`).join(' ');
+            };
+
+            const updateAdvancedBadge = () => {
+                let count = 0;
+                if (parseExcludeTerms(excludeInput.value).length > 0) count++;
+                if (easyApplyInput.checked) count++;
+                if (underTenInput.checked) count++;
+
+                if (count > 0) {
+                    advancedActiveBadge.textContent = `${count} ativo${count > 1 ? 's' : ''}`;
+                    advancedActiveBadge.classList.remove('hidden');
+                } else {
+                    advancedActiveBadge.classList.add('hidden');
+                }
             };
 
             const checkFormValidity = () => {
@@ -192,6 +395,12 @@
                 }
             };
 
+            toggleAdvancedBtn.addEventListener('click', () => {
+                const isHidden = advancedFilters.classList.toggle('hidden');
+                toggleAdvancedBtn.setAttribute('aria-expanded', String(!isHidden));
+                advancedToggleIcon.textContent = isHidden ? '+' : '−';
+            });
+
             modalitySelect.addEventListener('change', (e) => {
                 const value = e.target.value;
                 if (value === '1' || value === '3') {
@@ -206,8 +415,14 @@
             });
 
             inputs.forEach(input => {
-                input.addEventListener('input', checkFormValidity);
-                input.addEventListener('change', checkFormValidity);
+                input.addEventListener('input', () => {
+                    checkFormValidity();
+                    updateAdvancedBadge();
+                });
+                input.addEventListener('change', () => {
+                    checkFormValidity();
+                    updateAdvancedBadge();
+                });
             });
 
             form.addEventListener('submit', (event) => {
@@ -219,17 +434,84 @@
                 const modality = formData.get('modality');
                 const period = formData.get('period');
                 const location = formData.get('location');
+                const excludeTerms = parseExcludeTerms(excludeInput.value);
+                const easyApply = easyApplyInput.checked;
+                const underTenApplicants = underTenInput.checked;
 
                 if (position && seniority && modality && period) {
-                    const keywords = `${encodeURIComponent(position)} ${getNotWords(seniority)}`.trim();
-                    let linkedInUrl = `https://www.linkedin.com/jobs/search/?sortBy=DD&keywords=${keywords}&f_WT=${modality}&f_TPR=${period}`;
-                    
-                    if (location && location.trim() !== '') {
-                        linkedInUrl += `&location=${encodeURIComponent(location.trim())}`;
+                    const notClause = buildNotClause(seniority, excludeTerms);
+                    const booleanQuery = notClause ? `${position} ${notClause}` : position;
+
+                    const params = new URLSearchParams();
+                    params.set('sortBy', 'DD');
+                    params.set('keywords', booleanQuery);
+                    params.set('f_WT', modality);
+                    params.set('f_TPR', period);
+
+                    if (location && location.trim() !== '' && (modality === '1' || modality === '3')) {
+                        params.set('location', location.trim());
                     }
-                    
+                    if (easyApply) {
+                        params.set('f_AL', 'true');
+                    }
+                    if (underTenApplicants) {
+                        params.set('f_EA', 'true');
+                    }
+
+                    const linkedInUrl = `https://www.linkedin.com/jobs/search/?${params.toString()}`;
                     window.open(linkedInUrl, '_blank', 'noopener,noreferrer');
                 }
+            });
+
+            const openModal = () => {
+                aiModal.classList.remove('hidden');
+                if (typeof window.va === 'function') {
+                    window.va('event', 'abrir_modal_mcp_api');
+                }
+            };
+
+            const closeModal = () => {
+                aiModal.classList.add('hidden');
+            };
+
+            openAiModalBtn.addEventListener('click', openModal);
+            closeAiModalBtn.addEventListener('click', closeModal);
+            aiModal.addEventListener('click', (e) => {
+                if (e.target === aiModal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !aiModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tab = btn.dataset.tab;
+                    tabButtons.forEach(b => {
+                        const active = b.dataset.tab === tab;
+                        b.className = active
+                            ? 'ai-tab-btn px-3 py-1.5 rounded-md font-mono text-xs bg-white text-black font-medium cursor-pointer transition-colors'
+                            : 'ai-tab-btn px-3 py-1.5 rounded-md font-mono text-xs bg-[#111111] text-neutral-400 border border-neutral-800 hover:text-neutral-200 cursor-pointer transition-colors';
+                    });
+                    tabPanelMcp.classList.toggle('hidden', tab !== 'mcp');
+                    tabPanelApi.classList.toggle('hidden', tab !== 'api');
+                });
+            });
+
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', async () => {
+                    const targetEl = document.getElementById(btn.dataset.copyTarget);
+                    if (!targetEl) return;
+                    try {
+                        await navigator.clipboard.writeText(targetEl.textContent.trim());
+                        const original = btn.textContent;
+                        btn.textContent = 'Copiado!';
+                        setTimeout(() => { btn.textContent = original; }, 1500);
+                    } catch {
+                        btn.textContent = 'Erro ao copiar';
+                    }
+                });
             });
         });
     </script>

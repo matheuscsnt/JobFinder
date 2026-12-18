@@ -10,10 +10,40 @@ O LinkedIn muitas vezes mistura níveis de experiência ou exibe vagas antigas p
 
 ## Funcionalidades
 
-* **Filtro Booleano de Senioridade:** Se você busca vagas de "Pleno", a ferramenta automaticamente injeta operadores (`NOT Estágio NOT Junior NOT Senior`) na URL para limpar os resultados.
-* **Ordenação Otimizada:** Força o LinkedIn a mostrar sempre os resultados "Mais recentes" (`sortBy=DD`), ignorando a relevância padrão para você não perder vagas que acabaram de abrir.
+* **Filtro Booleano de Senioridade:** Se você busca vagas de "Pleno", a ferramenta automaticamente injeta operadores (`NOT Estagio NOT Junior NOT Senior`) na URL para limpar os resultados.
+* **Recência de Alta Precisão:** Filtros focados em velocidade de candidatura: `24h` (`r86400`), `12h` (`r43200`), `6h` (`r21600`) e `1h` (`r3600`), sempre combinados com ordenação por mais recentes (`sortBy=DD`).
+* **Filtros Avançados (Web, API e MCP):** Exclusão de termos customizados via `NOT` (ex.: `Consultoria, PJ, Banco de Talentos`), Candidatura Simplificada (`f_AL=true`) e Menos de 10 candidaturas (`f_EA=true`).
 * **Localização Dinâmica (UI/UX Inteligente):** O campo de localização só é exibido se a modalidade escolhida for "Presencial" ou "Híbrido". Para vagas remotas, a interface se mantém limpa.
+* **MCP Remoto & API REST:** Conecte sua IA (Claude, Cursor, ChatGPT ou agentes) via MCP Streamable HTTP ou integre a API em automações (n8n, scripts) para gerar buscas individuais ou em lote.
 * **Design "Developer Tool":** Interface inspirada em terminais de comando (Dark Mode, tipografia Monospace e acentos em verde neon), focada 100% em produtividade.
+
+## Conectando sua IA (MCP & API)
+
+### Servidor MCP Remoto (Streamable HTTP)
+Endpoint: `https://buscajob.vercel.app/api/mcp`
+
+```json
+{
+  "mcpServers": {
+    "job-finder": {
+      "url": "https://buscajob.vercel.app/api/mcp"
+    }
+  }
+}
+```
+
+Tools expostas:
+* `build_linkedin_job_search` — gera uma URL otimizada com filtros básicos e avançados.
+* `build_linkedin_job_batch` — gera até 20 buscas em uma única chamada para rotinas diárias de agentes.
+
+### API REST (`GET` / `POST`)
+Endpoint: `https://buscajob.vercel.app/api/search`
+
+```bash
+curl "https://buscajob.vercel.app/api/search?position=Analista+de+Dados&seniority=Pleno&modality=remoto&period=6h&exclude=Consultoria,PJ&easyApply=true"
+```
+
+Para gerar buscas em lote, envie um `POST` com `{ "searches": [...] }`.
 
 ## Tecnologias Utilizadas
 
