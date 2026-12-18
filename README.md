@@ -39,7 +39,7 @@ Ideal para filtrar oportunidades específicas. Por exemplo, se você está busca
 2. **Senioridade:** `Pleno`
 3. **Modalidade:** `Híbrido`
 4. **Localização:** `Salvador, BA` (Localização só aparece selecionando híbrido ou presencial)
-5. **Período:** `Última Semana`
+5. **Período:** `Últimas 24 Horas`
 
 A ferramenta processará esses inputs e abrirá uma nova guia já com todos os filtros aplicados corretamente no LinkedIn.
 
